@@ -171,12 +171,12 @@
       <h2 class="section-title">Core Skills</h2>
       <div class="skill-row"><strong>Languages &amp; Runtime:</strong> TypeScript (strict), JavaScript (ES2023+), Node.js, HTML5, CSS3, OData; working C# (ASP.NET 8) and Java (Spring Boot) for API-contract tooling and tests</div>
       <div class="skill-row"><strong>Front-End:</strong> React 19, React Router 7, TanStack Query, Redux/Redux-Saga, Zustand, Next.js (SSR/SSG), Single-SPA microfrontends, Stencil.js, PWAs</div>
-      <div class="skill-row"><strong>Node.js &amp; Build Tooling:</strong> Node.js CLI/build scripts, NX, Vite, Webpack, Babel/SWC, Yarn workspaces, npm package publishing, Husky + lint-staged</div>
+      <div class="skill-row"><strong>Node.js &amp; Build Tooling:</strong> Node.js CLI/build scripts, NX, Vite, Vite+, Webpack, Babel/SWC, Yarn workspaces, npm package publishing, Husky + lint-staged</div>
       <div class="skill-row"><strong>API Contracts:</strong> OpenAPI 3 / Swagger, contract-first type generation (openapi-typescript), Swashbuckle, springdoc, discriminated-union (oneOf) schemas, spec-drift tests</div>
       <div class="skill-row"><strong>AI / LLM Engineering:</strong> Claude Code (primary), Claude API, OpenAI Codex, Cursor, Warp; agent skill authoring, context engineering, agentic knowledge bases, MCP integration, LangGraph orchestration, guardrail hooks</div>
       <div class="skill-row"><strong>UI &amp; Architecture:</strong> Tailwind, Radix/shadcn, Styled Components, MUI, Storybook, Penpot, Feature-Sliced Design, OAuth2/OIDC + PKCE, accessible (WCAG-minded) components</div>
       <div class="skill-row"><strong>DevOps &amp; Team Automation:</strong> GitHub Actions (CI workflows, cross-repo <em>repository_dispatch</em> triggers, GitHub App tokens, secrets), Docker Compose, Envoy, nginx, Telegram Bot API, Slack Workflow Builder, Jira/Confluence integrations, scheduled jobs, Bash/curl scripting</div>
-      <div class="skill-row"><strong>Quality:</strong> Jest, Vitest, React Testing Library, Mock Service Worker, Playwright, Cypress, ESLint (custom rules), Sentry, TS compiler performance profiling</div>
+      <div class="skill-row"><strong>Quality:</strong> Jest, Vitest, React Testing Library, Mock Service Worker, Playwright, Cypress, ESLint and Oxlint (custom rules), Sentry, TS compiler performance profiling</div>
       <div class="skill-row"><strong>Payments:</strong> Stripe, Plaid (bank linking &amp; reconciliation), chargebacks/refunds/NSF, ACH &amp; card flows, tokenised payment links</div>
       <div class="skill-row"><strong>Domains:</strong> FinTech &amp; double-entry accounting, property management, KYC/compliance, IoT &amp; automotive</div>
 
@@ -240,7 +240,7 @@
       <h2 class="section-title">Personal Projects</h2>
       <div class="job">
         <div class="job-header"><span class="job-title">Locus Meus — Mobile-First Gallery Platform <em>(2026 – present)</em></span></div>
-        <div class="job-meta"><strong>Front-end lead &amp; architect</strong> · team of 3 · React 19 · TypeScript · Vite · Tailwind · Zustand · Docker · Envoy</div>
+        <div class="job-meta"><strong>Front-end lead &amp; architect</strong> · team of 3 · React 19 · TypeScript · Vite+ · Tailwind · Zustand · Docker · Envoy</div>
         <div class="job-context">Repos: Locus-Front, Locus-Admin-FE <em>(private; code walkthrough on request)</em></div>
       <p class="job-context">Two-app product (end-user PWA + admin console) on a Java/Spring backend. I own both front ends, the cross-repo contracts and the edge infrastructure.</p>
         <ul>
@@ -250,6 +250,7 @@
           <li>Put an <strong>Envoy edge proxy</strong> in front of the PWA and Spring (Docker Compose dev and full-stack profiles): one public origin, so no CORS and OAuth redirects stay same-origin; a validation script checks config, routing and the PKCE sign-in.</li>
           <li>Set up a <strong>shared knowledge base</strong> for developers and agents (Claude Code, Codex, Qwen): API, auth and error contracts, a system map and ADRs, loaded through every repo's <em>AGENTS.md</em>.</li>
           <li>Built on <strong>Feature-Sliced Design</strong> (a 162-file refactor onto the same conventions as the modernization SPA); installable <strong>PWA</strong> prepared for app-store publishing, with an offline fallback, a desktop layout and 3-language i18n.</li>
+          <li><strong>Moved both fronts onto Vite+</strong> (Vite, Oxlint and a formatter behind one <em>vp</em> CLI) to evaluate it on real code: ported the Feature-Sliced Design boundary rules to Oxlint JS plugins guarded by canary tests, and kept the type check on stable TypeScript behind a one-line switch to the TypeScript 7 native checker. Its type-aware rules caught 7 unhandled promises the old ESLint setup had missed.</li>
           <li>Automated delivery with <strong>GitHub Actions → Telegram</strong> pull-request notifications and a scheduled <strong>Jira → Telegram</strong> task digest via the Bot API.</li>
         </ul>
       </div>

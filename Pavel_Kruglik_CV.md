@@ -25,7 +25,7 @@ Seeking B2B engagements that value React/TypeScript architecture and practical A
 
 **Front-End** — React 19, React Router 7, TanStack Query, Redux/Redux-Saga, Zustand, Next.js (SSR/SSG), Single-SPA microfrontends, Stencil.js, PWAs
 
-**Node.js & Build Tooling** — Node.js CLI/build scripts, NX, Vite, Webpack, Babel/SWC, Yarn workspaces, npm package publishing, Husky + lint-staged
+**Node.js & Build Tooling** — Node.js CLI/build scripts, NX, Vite, Vite+, Webpack, Babel/SWC, Yarn workspaces, npm package publishing, Husky + lint-staged
 
 **API Contracts** — OpenAPI 3 / Swagger, contract-first type generation (openapi-typescript), Swashbuckle, springdoc, discriminated-union (oneOf) schemas, spec-drift tests
 
@@ -35,7 +35,7 @@ Seeking B2B engagements that value React/TypeScript architecture and practical A
 
 **DevOps & Team Automation** — GitHub Actions (CI workflows, cross-repo `repository_dispatch` triggers, GitHub App tokens, secrets), Docker Compose, Envoy, nginx, Telegram Bot API, Slack Workflow Builder, Jira/Confluence integrations, scheduled jobs, Bash/curl scripting
 
-**Quality** — Jest, Vitest, React Testing Library, Mock Service Worker, Playwright, Cypress, ESLint (custom rules), Sentry, TS compiler performance profiling
+**Quality** — Jest, Vitest, React Testing Library, Mock Service Worker, Playwright, Cypress, ESLint and Oxlint (custom rules), Sentry, TS compiler performance profiling
 
 **Payments** — Stripe, Plaid (bank linking & reconciliation), chargebacks/refunds/NSF, ACH & card flows, tokenised payment links
 
@@ -101,7 +101,7 @@ Principal front-end engineer on a multi-tenant SaaS suite — five production Re
 ## Personal Projects
 
 ### Locus Meus — Mobile-First Gallery Platform *(2026 – present)*
-**Front-end lead & architect** · team of 3 · React 19 · TypeScript · Vite · Tailwind · Zustand · Docker · Envoy
+**Front-end lead & architect** · team of 3 · React 19 · TypeScript · Vite+ · Tailwind · Zustand · Docker · Envoy
 Repos: Locus-Front, Locus-Admin-FE *(private; code walkthrough on request)*
 
 Two-app product (end-user PWA + admin console) on a Java/Spring backend. I own both front ends, the cross-repo contracts and the edge infrastructure.
@@ -112,6 +112,7 @@ Two-app product (end-user PWA + admin console) on a Java/Spring backend. I own b
 - Put an **Envoy edge proxy** in front of the PWA and Spring (Docker Compose dev and full-stack profiles): one public origin, so no CORS and OAuth redirects stay same-origin; a validation script checks config, routing and the PKCE sign-in.
 - Set up a **shared knowledge base** for developers and agents (Claude Code, Codex, Qwen): API, auth and error contracts, a system map and ADRs, loaded through every repo's `AGENTS.md`.
 - Built on **Feature-Sliced Design** (a 162-file refactor onto the same conventions as the modernization SPA); installable **PWA** prepared for app-store publishing, with an offline fallback, a desktop layout and 3-language i18n.
+- **Moved both fronts onto Vite+** (Vite, Oxlint and a formatter behind one `vp` CLI) to evaluate it on real code: ported the Feature-Sliced Design boundary rules to Oxlint JS plugins guarded by canary tests, and kept the type check on stable TypeScript behind a one-line switch to the TypeScript 7 native checker. Its type-aware rules caught 7 unhandled promises the old ESLint setup had missed.
 - Automated delivery with **GitHub Actions → Telegram** pull-request notifications and a scheduled **Jira → Telegram** task digest via the Bot API.
 
 ---
